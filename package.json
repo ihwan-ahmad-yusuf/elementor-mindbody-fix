@@ -1,0 +1,17 @@
+{
+  "name": "elementor-mindbody-fix",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio sample: diagnose the Elementor Pro \"Server Error\" (WAF rejecting embed-bearing AJAX saves) and embed a MINDBODY schedule on WordPress so it renders for logged-out visitors.",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test tests/",
+    "demo": "node demo/server.js",
+    "diagnose": "node diagnostics/diagnose.js",
+    "demo:waf": "node demo/server.js --waf strict"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}

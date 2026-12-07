@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Elementor “Server Error” + Mindbody Schedule — before / after demo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="widget.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <strong>Ascend Fitness — /schedule/</strong>
+      <span class="sub">WordPress · Elementor Pro · SiteGround (simulated)</span>
+    </div>
+    <div class="controls">
+      <div class="seg" role="radiogroup" aria-label="Demo mode">
+        <button id="mode-broken" class="seg-btn" role="radio" aria-checked="true">BROKEN (as reported)</button>
+        <button id="mode-fixed" class="seg-btn" role="radio" aria-checked="false">FIXED (after the job)</button>
+      </div>
+      <label class="visitor">
+        <input type="checkbox" id="logged-in" />
+        logged-in visitor (editor preview path)
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="editor pane" aria-labelledby="editor-title">
+      <h2 id="editor-title">1 · Elementor editor — saving the page</h2>
+      <p class="hint">
+        The HTML widget currently holds the content below. Press <em>Update</em> — the editor POSTs the
+        page JSON to <code>admin-ajax.php</code> and the hosting WAF inspects it (same model the CLI uses).
+      </p>
+      <div class="editor-body">
+        <div class="widget">
+          <span class="widget-tag">HTML widget</span>
+          <pre id="widget-content" class="widget-code"></pre>
+        </div>
+      </div>
+      <div class="editor-actions">
+        <button id="btn-save" class="primary">Update</button>
+        <button id="btn-save-paragraph" class="ghost">Try saving just a plain paragraph</button>
+        <span id="save-result" class="save-result" role="status" aria-live="polite"></span>
+      </div>
+      <div id="save-detail" class="save-detail" hidden></div>
+    </section>
+
+    <section class="public pane" aria-labelledby="public-title">
+      <h2 id="public-title">2 · Public page — what a visitor gets</h2>
+      <p class="hint">
+        Rendered through the optimizer/sanitizer layer. Toggle “logged-in” above to see why it works in the
+        editor but not for the public.
+      </p>
+      <div id="public-page" class="public-page">
+        <div class="page-head">
+          <h3>Class Schedule</h3>
+          <p>Book your spot — weekly schedule, updated live from MINDBODY.</p>
+        </div>
+        <div id="schedule-slot"></div>
+      </div>
+      <div id="public-note" class="public-note" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="explain pane" aria-labelledby="explain-title">
+      <h2 id="explain-title">3 · What was actually wrong, and the fix</h2>
+      <ol id="repair-plan" class="plan"></ol>
+    </section>
+
+    <section class="explain pane" aria-labelledby="health-title">
+      <h2 id="health-title">4 · Frontend health check (from the plugin)</h2>
+      <p class="hint">
+        The loader pings the plugin’s <code>admin-ajax</code> endpoint with <code>ok</code> / <code>blocked</code> /
+        <code>empty</code> — the admin sees the last visitor’s result on the settings screen instead of guessing.
+      </p>
+      <div id="health-log" class="health-log"><span class="muted">Waiting for a frontend load…</span></div>
+    </section>
+  </main>
+
+  <footer>
+    Portfolio demo for the Upwork job “Fix Elementor Pro Server Error and Embed Mindbody Schedule on
+    WordPress Website”. Simulated environment: no real site, no real MINDBODY data — the failure model and
+    the fix are the deliverable. Run <code>node diagnostics/diagnose.js</code> for the headless version.
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

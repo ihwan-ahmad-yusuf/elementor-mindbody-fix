@@ -1,0 +1,52 @@
+{
+  "studio": "Ascend Fitness Lifestyle (demo data)",
+  "bookUrl": "https://clients.mindbodyonline.com/classic/main?studioid=128974",
+  "days": [
+    {
+      "label": "Mon",
+      "date": "Dec 8",
+      "classes": [
+        { "time": "06:00", "name": "Sunrise Strength", "coach": "Priya N." },
+        { "time": "09:30", "name": "Mobility Flow", "coach": "Dan W." },
+        { "time": "17:30", "name": "HIIT 45", "coach": "Priya N." },
+        { "time": "19:00", "name": "Yin Yoga", "coach": "Sara K." }
+      ]
+    },
+    {
+      "label": "Tue",
+      "date": "Dec 9",
+      "classes": [
+        { "time": "06:00", "name": "Spin Express", "coach": "Marco T." },
+        { "time": "10:00", "name": "Core & Balance", "coach": "Dan W." },
+        { "time": "18:00", "name": "Barre Fusion", "coach": "Sara K." }
+      ]
+    },
+    {
+      "label": "Wed",
+      "date": "Dec 10",
+      "classes": [
+        { "time": "06:00", "name": "Sunrise Strength", "coach": "Priya N." },
+        { "time": "12:15", "name": "Lunch HIIT", "coach": "Marco T." },
+        { "time": "17:30", "name": "Kettlebell Club", "coach": "Priya N." },
+        { "time": "19:00", "name": "Yin Yoga", "coach": "Sara K." }
+      ]
+    },
+    {
+      "label": "Thu",
+      "date": "Dec 11",
+      "classes": [
+        { "time": "09:30", "name": "Mobility Flow", "coach": "Dan W." },
+        { "time": "18:00", "name": "Barre Fusion", "coach": "Sara K." },
+        { "time": "19:30", "name": "Boxing Basics", "coach": "Marco T." }
+      ]
+    },
+    {
+      "label": "Fri",
+      "date": "Dec 12",
+      "classes": [
+        { "time": "06:00", "name": "Spin Express", "coach": "Marco T." },
+        { "time": "17:30", "name": "HIIT 45", "coach": "Priya N." }
+      ]
+    }
+  ]
+}

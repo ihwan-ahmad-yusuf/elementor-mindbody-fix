@@ -1,0 +1,58 @@
+/* Styles for the mock healcode widget output (.hc-widget) — mimics what the
+   real MINDBODY/healcode schedule injects, so the FIXED mode looks like the
+   production result rather than a placeholder. */
+
+.hc-widget { font-size: 0.92rem; }
+
+.hc-tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.hc-tab {
+  border: 1px solid #dcdcde;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+  font: inherit;
+}
+.hc-tab[aria-pressed="true"] {
+  background: #1d2327;
+  color: #fff;
+  border-color: #1d2327;
+}
+
+.hc-day-title { margin: 0.2rem 0 0.6rem; font-size: 0.95rem; }
+.hc-day-title span { color: #646970; font-weight: 400; margin-left: 0.35rem; }
+
+.hc-class {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr auto;
+  gap: 0.4rem 0.9rem;
+  align-items: center;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  margin-bottom: 0.45rem;
+}
+.hc-time { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hc-name { font-weight: 600; }
+.hc-coach { color: #646970; font-size: 0.82rem; }
+.hc-book {
+  background: #3858e9;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  padding: 0.25rem 0.9rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.hc-book:hover { filter: brightness(1.05); }
+
+@media (max-width: 640px) {
+  .hc-class { grid-template-columns: 3rem 1fr; }
+  .hc-coach { grid-column: 2; }
+  .hc-book { grid-column: 2; justify-self: start; }
+}

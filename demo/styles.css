@@ -1,0 +1,195 @@
+/* Demo shell — deliberately evokes an Elementor editor frame without imitating trademarks. */
+
+* { box-sizing: border-box; }
+
+:root {
+  --fg: #1d2327;
+  --muted: #646970;
+  --border: #dcdcde;
+  --surface: #f6f7f7;
+  --accent: #3858e9;
+  --ok: #0a7d43;
+  --bad: #c6303e;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--fg);
+  background: #fff;
+  line-height: 1.55;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand { display: flex; align-items: center; gap: 0.5rem; }
+.brand .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.brand .sub { color: var(--muted); font-size: 0.85rem; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.seg-btn {
+  border: 0;
+  background: #fff;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font: inherit;
+}
+.seg-btn[aria-checked="true"] { background: var(--accent); color: #fff; }
+
+.visitor { font-size: 0.9rem; color: var(--muted); display: flex; gap: 0.35rem; align-items: center; }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pane {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.pane h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+.hint { margin: 0 0 0.9rem; color: var(--muted); font-size: 0.9rem; }
+
+.editor-body { border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.widget { position: relative; }
+.widget-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.widget-code {
+  margin: 0;
+  padding: 1rem;
+  font: 0.8rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-all;
+  max-height: 220px;
+  overflow: auto;
+}
+
+.editor-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin-top: 0.9rem; }
+
+button.primary {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 4px;
+  padding: 0.5rem 1.1rem;
+  font: inherit;
+  cursor: pointer;
+}
+button.primary:hover { filter: brightness(1.05); }
+button.ghost {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.save-result { font-weight: 600; }
+.save-result.ok { color: var(--ok); }
+.save-result.bad { color: var(--bad); }
+
+.save-detail {
+  margin-top: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  border-left: 4px solid var(--bad);
+  background: #fdf3f4;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+.public-page {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.page-head {
+  padding: 1rem 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+.page-head h3 { margin: 0; }
+.page-head p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; }
+#schedule-slot { padding: 0.75rem 1rem 1.25rem; }
+
+.blank-hole {
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+}
+.blank-hole::after { content: "(empty — where the schedule should be)"; }
+
+.fake-editor-embed {
+  padding: 1.25rem;
+  border: 1px dashed var(--ok);
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.public-note { margin-top: 0.75rem; font-size: 0.9rem; }
+.public-note.ok { color: var(--ok); }
+.public-note.bad { color: var(--bad); }
+
+.plan { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.8rem; }
+.plan .do { margin: 0.2rem 0 0; }
+.plan .why { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.88rem; }
+
+.health-log {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  min-height: 64px;
+  padding: 0.5rem 0.75rem;
+  font: 0.82rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  max-height: 180px;
+  overflow: auto;
+}
+
+.muted { color: var(--muted); }
+
+footer {
+  max-width: 1200px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+@media (max-width: 900px) {
+  main { grid-template-columns: 1fr; }
+  .topbar { position: static; }
+}

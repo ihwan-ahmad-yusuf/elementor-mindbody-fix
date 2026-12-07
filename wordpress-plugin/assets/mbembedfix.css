@@ -1,0 +1,55 @@
+/* Mindbody embed container — theme-neutral, min-height reserved to avoid CLS. */
+
+.mbembedfix-container {
+	position: relative;
+	overflow: auto;
+	width: 100%;
+	margin: 1.25em 0;
+	background: transparent;
+}
+
+.mbembedfix-container::before {
+	/* skeleton shimmer while the widget loads; invisible once content lands */
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		100deg,
+		rgba( 0, 0, 0, 0.03 ) 30%,
+		rgba( 0, 0, 0, 0.06 ) 50%,
+		rgba( 0, 0, 0, 0.03 ) 70%
+	);
+	animation: mbembedfix-shimmer 1.6s linear infinite;
+	border-radius: 6px;
+}
+
+.mbembedfix-container:has( > * )::before,
+.mbembedfix-container[data-fallback-shown]::before {
+	display: none;
+}
+
+@keyframes mbembedfix-shimmer {
+	to {
+		background-position-x: 200%;
+	}
+}
+
+.mbembedfix-fallback {
+	padding: 1em 1.25em;
+	border: 1px solid rgba( 0, 0, 0, 0.12 );
+	border-radius: 6px;
+	background: rgba( 0, 0, 0, 0.02 );
+	margin: 0;
+}
+
+.mbembedfix-notice {
+	padding: 1em 1.25em;
+	border: 1px dashed rgba( 0, 0, 0, 0.2 );
+	border-radius: 6px;
+}
+
+@media ( prefers-reduced-motion: reduce ) {
+	.mbembedfix-container::before {
+		animation: none;
+	}
+}
